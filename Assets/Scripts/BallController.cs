@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 // Runs before the camera's input controller, so Look is already off when the camera reads it.
 [DefaultExecutionOrder(-1)]
@@ -31,14 +32,18 @@ public class BallController : MonoBehaviour
     private Rigidbody rb;
     private bool isAiming;
     private Vector2 dragStart;
+	private Vector3 shotPosition;
 
 	public float Power { get; private set; }
 	public Vector3 Direction { get; private set; }
 	public bool IsShotReady => isAiming && Power >= cancelPower;
 
+	public event Action Shot;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+		shotPosition = rb.position;
     }
 
 	// Reads the mouse: press starts aiming, dragging updates the aim, release shoots.
@@ -73,8 +78,11 @@ public class BallController : MonoBehaviour
 	// Pushes the ball. More power means faster and slightly higher.
 	private void Shoot()
 	{
+		shotPosition = rb.position;
 		Vector3 launch = Vector3.RotateTowards(Direction, Vector3.up, launchAngle * Power * Mathf.Deg2Rad, 0f);
 		rb.AddForce(launch * (Power * maxSpeed * rb.mass), ForceMode.Impulse);
+
+		Shot?.Invoke();
 	}
 
 	// Turns the drag into power (0 to 1) and a direction on the ground.
@@ -101,4 +109,11 @@ public class BallController : MonoBehaviour
         float ballY = viewCamera.WorldToScreenPoint(rb.position).y;
         return mouse.y < ballY + Screen.height * lineAboveBall;
     }
+
+	public void ReturnToShotPosition()
+	{
+		rb.position = shotPosition;
+		rb.linearVelocity = Vector3.zero;
+		rb.angularVelocity = Vector3.zero;
+	}
 }
