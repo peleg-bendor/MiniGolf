@@ -33,28 +33,43 @@ public class BallController : MonoBehaviour
     private bool isAiming;
     private Vector2 dragStart;
 	private Vector3 shotPosition;
+	private Vector3 startPosition;
 
 	public float Power { get; private set; }
 	public Vector3 Direction { get; private set; }
 	public bool IsShotReady => isAiming && Power >= cancelPower;
+	public bool IsAtRest => rb.IsSleeping();
 
 	public event Action Shot;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-		shotPosition = rb.position;
+		startPosition = rb.position;
+		shotPosition = startPosition;
     }
 
+	// Shooting and looking around are only possible while this script is enabled.
+	private void OnEnable()
+	{
+		look.action.Enable();
+	}
+
+	private void OnDisable()
+	{
+		isAiming = false;
+		look.action.Disable();
+	}
+
 	// Reads the mouse: press starts aiming, dragging updates the aim, release shoots.
-    private void Update()
+	private void Update()
     {
         Vector2 mouse = aimPosition.action.ReadValue<Vector2>();
 
         if (aimPress.action.WasPressedThisFrame() && IsBelowLine(mouse))
         {
             look.action.Disable();
-            isAiming = rb.IsSleeping();
+            isAiming = IsAtRest;
             dragStart = mouse;
         }
 
@@ -81,6 +96,7 @@ public class BallController : MonoBehaviour
 		shotPosition = rb.position;
 		Vector3 launch = Vector3.RotateTowards(Direction, Vector3.up, launchAngle * Power * Mathf.Deg2Rad, 0f);
 		rb.AddForce(launch * (Power * maxSpeed * rb.mass), ForceMode.Impulse);
+		rb.WakeUp();
 
 		Shot?.Invoke();
 	}
@@ -115,5 +131,12 @@ public class BallController : MonoBehaviour
 		rb.position = shotPosition;
 		rb.linearVelocity = Vector3.zero;
 		rb.angularVelocity = Vector3.zero;
+		rb.WakeUp();
+	}
+
+	public void ReturnToStart()
+	{
+		shotPosition = startPosition;
+		ReturnToShotPosition();
 	}
 }
