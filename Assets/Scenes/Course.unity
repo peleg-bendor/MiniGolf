@@ -505,7 +505,7 @@ MonoBehaviour:
       Owner: {fileID: 1516061718}
       Enabled: 1
       Input:
-        InputAction: {fileID: 0}
+        InputAction: {fileID: 8557463679045970843, guid: 052faaac586de48259a63d0c4782560b, type: 3}
         Gain: 0.2
         CancelDeltaTime: 1
       InputValue: 0
@@ -903,6 +903,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3543997733776179362, guid: 76e5f6b45027bcc4d9f75e502aaf1d3b, type: 3}
+      propertyPath: viewCamera
+      value: 
+      objectReference: {fileID: 389585213}
     - target: {fileID: 4571262497840692340, guid: 76e5f6b45027bcc4d9f75e502aaf1d3b, type: 3}
       propertyPath: m_Name
       value: GolfBall

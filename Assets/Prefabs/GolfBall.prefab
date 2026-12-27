@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1889178515754621466}
   - component: {fileID: 2247949332989742155}
   - component: {fileID: 4848136657379340550}
+  - component: {fileID: 3543997733776179362}
   m_Layer: 3
   m_Name: GolfBall
   m_TagString: Untagged
@@ -82,6 +83,23 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.21335
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3543997733776179362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4571262497840692340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03b7eae958dedf848847a742a8041834, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallController
+  look: {fileID: 8557463679045970843, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  aimPress: {fileID: 2915681321178194086, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  aimPosition: {fileID: 3862072507680050461, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  viewCamera: {fileID: 0}
+  lineAboveBall: 0.06
 --- !u!1 &8110596792036874998
 GameObject:
   m_ObjectHideFlags: 0
