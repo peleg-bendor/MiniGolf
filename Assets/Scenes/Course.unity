@@ -161,9 +161,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 389585210}
-  - component: {fileID: 389585214}
   - component: {fileID: 389585213}
+  - component: {fileID: 389585214}
   - component: {fileID: 389585211}
+  - component: {fileID: 389585215}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -313,6 +314,14 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!81 &389585215
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389585209}
+  m_Enabled: 1
 --- !u!1 &696985770
 GameObject:
   m_ObjectHideFlags: 0
