@@ -32,11 +32,16 @@ public class BallController : MonoBehaviour
     private bool isAiming;
     private Vector2 dragStart;
 
+	public float Power { get; private set; }
+	public Vector3 Direction { get; private set; }
+	public bool IsShotReady => isAiming && Power >= cancelPower;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
+	// Reads the mouse: press starts aiming, dragging updates the aim, release shoots.
     private void Update()
     {
         Vector2 mouse = aimPosition.action.ReadValue<Vector2>();
@@ -48,11 +53,16 @@ public class BallController : MonoBehaviour
             dragStart = mouse;
         }
 
+		if(isAiming)
+		{
+			UpdateAim(dragStart - mouse);
+		}
+
         if (aimPress.action.WasReleasedThisFrame())
         {
-			if(isAiming)
+			if(IsShotReady)
 			{
-				Shoot(dragStart - mouse);
+				Shoot();
 			}
 
             isAiming = false;
@@ -60,17 +70,19 @@ public class BallController : MonoBehaviour
         }
     }
 
-	private void Shoot(Vector2 pull)
+	// Pushes the ball. More power means faster and slightly higher.
+	private void Shoot()
 	{
-		float power = Mathf.Clamp01(pull.magnitude / (Screen.height * fullPowerDrag));
-		if (power < cancelPower)
-		{
-			return;
-		}
+		Vector3 launch = Vector3.RotateTowards(Direction, Vector3.up, launchAngle * Power * Mathf.Deg2Rad, 0f);
+		rb.AddForce(launch * (Power * maxSpeed * rb.mass), ForceMode.Impulse);
+	}
 
-		Vector3 direction = GroundDirection(pull);
-		Vector3 launch = Vector3.RotateTowards(direction, Vector3.up, launchAngle * power * Mathf.Deg2Rad, 0f);
-		rb.AddForce(launch * (power * maxSpeed * rb.mass), ForceMode.Impulse);
+	// Turns the drag into power (0 to 1) and a direction on the ground.
+	private void UpdateAim(Vector2 pull)
+	{
+		// Dragging up would shoot backwards, so it gives no power.
+		Power = pull.y < 0f ? 0f : Mathf.Clamp01(pull.magnitude / (Screen.height * fullPowerDrag));
+		Direction = GroundDirection(pull);
 	}
 
 	// The low camera makes depth look squashed, so we aim at a ground point that lines up with the pull on screen.
@@ -83,6 +95,7 @@ public class BallController : MonoBehaviour
 		return (ray.GetPoint(distance) - ball).normalized;
 	}
 
+	// True when the mouse is low enough on the screen to shoot instead of look around.
     private bool IsBelowLine(Vector2 mouse)
     {
         float ballY = viewCamera.WorldToScreenPoint(rb.position).y;
