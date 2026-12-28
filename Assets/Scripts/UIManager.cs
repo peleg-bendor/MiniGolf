@@ -10,6 +10,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] private GameObject menuPanel;
 	[SerializeField] private GameObject pausePanel;
 	[SerializeField] private GameObject endPanel;
+	[SerializeField] private GameObject settingsPanel;
 
 	[SerializeField] private TMP_Text movesText;
 	[SerializeField] private GameObject outOfBoundsMessage;
@@ -54,7 +55,8 @@ public class UIManager : MonoBehaviour
 		menuPanel.SetActive(state == GameState.Menu);
 		pausePanel.SetActive(state == GameState.Paused);
 		endPanel.SetActive(hasEnded);
-
+		settingsPanel.SetActive(false);
+		
 		if(hasEnded)
 		{
 			endMessage.text = state == GameState.Won ? "You win! HURRAH!" : "Out of moves, bummer...";

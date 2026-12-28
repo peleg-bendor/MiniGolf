@@ -62,6 +62,10 @@ public class AudioManager : MonoBehaviour
 			return;
 		}
 
-		sfx.PlayOneShot(clips[Random.Range(0, clips.Length)], volume);
+		// The last clip played waits at index 0, so it's never picked twice in a row.
+		int pick = Random.Range(Mathf.Min(1, clips.Length - 1), clips.Length);
+		(clips[0], clips[pick]) = (clips[pick], clips[0]);
+
+		sfx.PlayOneShot(clips[0], volume);
 	}
 }
