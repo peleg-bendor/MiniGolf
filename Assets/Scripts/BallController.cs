@@ -29,11 +29,19 @@ public class BallController : MonoBehaviour
 	[Tooltip("Upward angle at full power, in degrees. Weaker shots lift less.")]
 	[SerializeField, Range(0f, 20f)] private float launchAngle = 10f;
 
+
+	[Tooltip("The ball is stopped once it stays slower than this, in metres per second. Too high and it can stop on a slope.")]
+	[SerializeField, Range(0.05f, 0.35f)] private float stopSpeed = 0.2f;
+
+	[Tooltip("How long the ball must stay that slow before it is stopped, in seconds.")]
+	[SerializeField, Range(0.3f, 1f)] private float stopDelay = 0.3f;
+
     private Rigidbody rb;
     private bool isAiming;
     private Vector2 dragStart;
 	private Vector3 shotPosition;
 	private Vector3 startPosition;
+	private float slowTime;
 
 	public float Power { get; private set; }
 	public Vector3 Direction { get; private set; }
@@ -89,6 +97,19 @@ public class BallController : MonoBehaviour
             look.action.Enable();
         }
     }
+
+	// Stops a ball that has been slow for a while. A ball turning around on a slope or in the air speeds up again too soon to count.
+	private void FixedUpdate()
+	{
+		bool isSlow = !IsAtRest && rb.linearVelocity.magnitude < stopSpeed;
+		slowTime = isSlow ? slowTime + Time.fixedDeltaTime : 0f;
+
+		if(slowTime >= stopDelay)
+		{
+			rb.Sleep();
+			slowTime = 0f;
+		}
+	}
 
 	// Pushes the ball. More power means faster and slightly higher.
 	private void Shoot()

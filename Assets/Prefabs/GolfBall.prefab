@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2247949332989742155}
   - component: {fileID: 4848136657379340550}
   - component: {fileID: 3543997733776179362}
+  - component: {fileID: 1798032737745514463}
   m_Layer: 3
   m_Name: GolfBall
   m_TagString: Untagged
@@ -100,6 +101,23 @@ MonoBehaviour:
   aimPosition: {fileID: 3862072507680050461, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   viewCamera: {fileID: 0}
   lineAboveBall: 0.06
+  fullPowerDrag: 0.3
+  cancelPower: 0.1
+  maxSpeed: 20
+  launchAngle: 10
+--- !u!114 &1798032737745514463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4571262497840692340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f54ae2cbc70ebd40bb8a40f15c2087a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
+  minHeight: -10
 --- !u!1 &8110596792036874998
 GameObject:
   m_ObjectHideFlags: 0
