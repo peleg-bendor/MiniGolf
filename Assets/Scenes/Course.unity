@@ -11559,6 +11559,7 @@ MonoBehaviour:
   ball: {fileID: 5512147499781166854}
   outOfBounds: {fileID: 5512147499781166851}
   gameManager: {fileID: 1321231707}
+  ballHit: {fileID: 5512147499781166852}
   sfx: {fileID: 1886591320}
   whoosh:
   - {fileID: 8300000, guid: 5ffaeda3febdf8e49b4927a874a80f9a, type: 3}
@@ -11581,6 +11582,15 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 837241ef414c4f44e87814f3b24b9fb6, type: 3}
   - {fileID: 8300000, guid: 97e8305421ae20f4a979026e8360a306, type: 3}
   - {fileID: 8300000, guid: ea6b4547294de1743b45dce8f2e14920, type: 3}
+  tok:
+  - {fileID: 8300000, guid: bf018a9ee6085384e95a22d7bd217cb1, type: 3}
+  - {fileID: 8300000, guid: f6d4255355b7bd140a255704fbf118cb, type: 3}
+  - {fileID: 8300000, guid: 314a34dc43895644784e721ca528363d, type: 3}
+  - {fileID: 8300000, guid: a3bd5b99dda259145b6c024c7ac06d41, type: 3}
+  - {fileID: 8300000, guid: 8636134a3d0f9ad47b431b7680b88976, type: 3}
+  - {fileID: 8300000, guid: c6441a56630b2804ba2c273c4d04dfc2, type: 3}
+  - {fileID: 8300000, guid: 999f2dfb92d0da94ca4f5ef5bf3b66e9, type: 3}
+  loudestHit: 10
 --- !u!1 &1757294819
 GameObject:
   m_ObjectHideFlags: 0
@@ -14194,6 +14204,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f54ae2cbc70ebd40bb8a40f15c2087a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
+--- !u!114 &5512147499781166852 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8347137242311445993, guid: 76e5f6b45027bcc4d9f75e502aaf1d3b, type: 3}
+  m_PrefabInstance: {fileID: 5512147499781166850}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe07a7aec6d2f3b448e8ab8010aa7430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallHit
 --- !u!114 &5512147499781166854 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3543997733776179362, guid: 76e5f6b45027bcc4d9f75e502aaf1d3b, type: 3}

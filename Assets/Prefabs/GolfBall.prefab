@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4848136657379340550}
   - component: {fileID: 3543997733776179362}
   - component: {fileID: 1798032737745514463}
+  - component: {fileID: 8347137242311445993}
   m_Layer: 3
   m_Name: GolfBall
   m_TagString: Untagged
@@ -105,6 +106,8 @@ MonoBehaviour:
   cancelPower: 0.1
   maxSpeed: 20
   launchAngle: 10
+  stopSpeed: 0.2
+  stopDelay: 0.3
 --- !u!114 &1798032737745514463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,6 +121,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
   minHeight: -10
+--- !u!114 &8347137242311445993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4571262497840692340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe07a7aec6d2f3b448e8ab8010aa7430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallHit
+  minStrength: 1
 --- !u!1 &8110596792036874998
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ public class AudioManager : MonoBehaviour
 	[SerializeField] private BallController ball;
 	[SerializeField] private OutOfBounds outOfBounds;
 	[SerializeField] private GameManager gameManager;
+	[SerializeField] private BallHit ballHit;
 
 	[SerializeField] private AudioSource sfx;
 
@@ -14,12 +15,17 @@ public class AudioManager : MonoBehaviour
 	[SerializeField] private AudioClip[] whomp;
 	[SerializeField] private AudioClip[] yess;
 	[SerializeField] private AudioClip[] nop;
+	[SerializeField] private AudioClip[] tok;
+
+	[Tooltip("Wall hits this strong or stronger play at full volume.")]
+	[SerializeField] private float loudestHit = 10f;
 
 	private void OnEnable()
 	{
 		ball.Shot += OnShot;
 		outOfBounds.BallReturned += OnBallReturned;
 		gameManager.StateChanged += OnStateChanged;
+		ballHit.Hit += OnHit;
 	}
 
 	private void OnDisable()
@@ -27,6 +33,7 @@ public class AudioManager : MonoBehaviour
 		ball.Shot -= OnShot;
 		outOfBounds.BallReturned -= OnBallReturned;
 		gameManager.StateChanged -= OnStateChanged;
+		ballHit.Hit -= OnHit;
 	}
 
 	// Stronger shots are louder.
@@ -53,6 +60,12 @@ public class AudioManager : MonoBehaviour
 		}
 	}
 
+	// Stronger hits are louder.
+	private void OnHit(float strength)
+	{
+		Play(tok, Mathf.Clamp01(strength / loudestHit));
+	}
+	
 	// Plays a random clip, or warns if there are none.
 	private void Play(AudioClip[] clips, float volume = 1f)
 	{
