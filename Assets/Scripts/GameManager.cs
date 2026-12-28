@@ -1,13 +1,15 @@
 using UnityEngine;
 using System;
+using UnityEngine.InputSystem;
 
-public enum GameState { Playing, Won, Lost }
+public enum GameState { Menu, Playing, Paused, Won, Lost }
 
 public class GameManager : MonoBehaviour
 {
 	[SerializeField] private BallController ball;
 	[SerializeField] private Hole hole;
 	[SerializeField] private CameraReset cameraReset;
+	[SerializeField] private InputActionReference pause;
 	[SerializeField] private int moveLimit = 6;
 
 	public int Moves { get; private set; }
@@ -21,12 +23,20 @@ public class GameManager : MonoBehaviour
 	{
 		ball.Shot += OnShot;
 		hole.BallIn += OnBallIn;
+		pause.action.performed += OnPausePressed;
 	}
 
 	private void OnDisable()
 	{
 		ball.Shot -= OnShot;
 		hole.BallIn -= OnBallIn;
+		pause.action.performed -= OnPausePressed;
+	}
+
+	// Opens on the menu screen.
+	private void Start()
+	{
+		SetState(GameState.Menu);
 	}
 
 	// Loses once the last shot has stopped.
@@ -53,6 +63,25 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
+	// P pauses the game, and continues it if it's already paused.
+	private void OnPausePressed(InputAction.CallbackContext context)
+	{
+		if(State == GameState.Playing)
+		{
+			SetState(GameState.Paused);
+		}
+		else if (State == GameState.Paused)
+		{
+			Play();
+		}
+	}
+
+	// Used by the Play and Continue buttons, and by P.
+	public void Play()
+	{
+		SetState(GameState.Playing);
+	}
+
 	// Starts the hole over without reloading the scene.
 	public void Retry()
 	{
@@ -63,11 +92,12 @@ public class GameManager : MonoBehaviour
 		SetState(GameState.Playing);
 	}
 
-	// Changes the state and announces it. The ball can only be shot while playing.
+	// Changes the state and announces it. The ball can only be shot while playing, and time stops while paused.
 	private void SetState(GameState state)
 	{
 		State = state;
 		ball.enabled = state == GameState.Playing;
+		Time.timeScale = state == GameState.Paused ? 0f : 1f;
 		StateChanged?.Invoke();
 	}
 

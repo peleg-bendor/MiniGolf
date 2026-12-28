@@ -6,9 +6,13 @@ public class UIManager : MonoBehaviour
 	[SerializeField] private GameManager gameManager;
 	[SerializeField] private OutOfBounds outOfBounds;
 
+	[SerializeField] private GameObject hud;
+	[SerializeField] private GameObject menuPanel;
+	[SerializeField] private GameObject pausePanel;
+	[SerializeField] private GameObject endPanel;
+
 	[SerializeField] private TMP_Text movesText;
 	[SerializeField] private GameObject outOfBoundsMessage;
-	[SerializeField] private GameObject endPanel;
 	[SerializeField] private TMP_Text endMessage;
 
 	[Tooltip("How long the message stays on screen, in seconds.")]
@@ -18,14 +22,16 @@ public class UIManager : MonoBehaviour
 	{
 		gameManager.MovesChanged += UpdateMoves;
 		outOfBounds.BallReturned += ShowMessage;
-		gameManager.StateChanged += UpdateEndPanel;
+		gameManager.StateChanged += UpdateScreens;
+		gameManager.MovesChanged += HideMessage;
 	}
 
 	private void OnDisable()
 	{
 		gameManager.MovesChanged -= UpdateMoves;
 		outOfBounds.BallReturned -= ShowMessage;
-		gameManager.StateChanged -= UpdateEndPanel;
+		gameManager.StateChanged -= UpdateScreens;
+		gameManager.MovesChanged -= HideMessage;
 	}
 
 	private void Start()
@@ -38,14 +44,20 @@ public class UIManager : MonoBehaviour
 		movesText.text = $"Moves: {gameManager.Moves}/{gameManager.MoveLimit}";
 	}
 
-	// Shows the end panel after a win or a loss, and hides it on retry.
-	private void UpdateEndPanel()
+	// Shows the screen that matches the game's state.
+	private void UpdateScreens()
 	{
-		bool hasEnded = gameManager.State != GameState.Playing;
+		GameState state = gameManager.State;
+		bool hasEnded = state == GameState.Won || state == GameState.Lost;
+
+		hud.SetActive(state != GameState.Menu);
+		menuPanel.SetActive(state == GameState.Menu);
+		pausePanel.SetActive(state == GameState.Paused);
 		endPanel.SetActive(hasEnded);
+
 		if(hasEnded)
 		{
-			endMessage.text = gameManager.State == GameState.Won ? "You win! HURRAH!" : "Out of moves, bummer...";
+			endMessage.text = state == GameState.Won ? "You win! HURRAH!" : "Out of moves, bummer...";
 			HideMessage();
 		}
 	}
